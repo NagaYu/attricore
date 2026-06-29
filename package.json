@@ -1,0 +1,100 @@
+{
+  "name": "attricore",
+  "version": "1.0.0",
+  "description": "AttriCore — a cookieless, multi-touch attribution engine that turns raw conversion-path logs into deduplicated, channel-level credit (conversions & revenue) using First Click, Last Click, Linear, Time Decay and Position Based models.",
+  "keywords": [
+    "attribution",
+    "multi-touch-attribution",
+    "mmm",
+    "marketing-mix-modeling",
+    "marketing",
+    "analytics",
+    "conversion-path",
+    "cookieless",
+    "first-click",
+    "last-click",
+    "linear-attribution",
+    "time-decay",
+    "position-based",
+    "growth",
+    "cli"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "author": "AttriCore Contributors",
+  "homepage": "https://github.com/NagaYu/attricore#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/NagaYu/attricore.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NagaYu/attricore/issues"
+  },
+  "bin": {
+    "attricore": "./dist/index.js"
+  },
+  "main": "./dist/engine.js",
+  "module": "./dist/engine.js",
+  "types": "./dist/engine.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/engine.d.ts",
+      "import": "./dist/engine.js"
+    },
+    "./models": {
+      "types": "./dist/models.d.ts",
+      "import": "./dist/models.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "import": "./dist/types.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "start": "node dist/index.js",
+    "attricore": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "clean": "rm -rf dist",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "colorette": "^2.0.20",
+    "commander": "^12.1.0",
+    "csv-parse": "^5.5.6",
+    "csv-stringify": "^6.5.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.10",
+    "tsup": "^8.2.4",
+    "typescript": "^5.5.4"
+  },
+  "tsup": {
+    "entry": [
+      "src/index.ts",
+      "src/engine.ts",
+      "src/models.ts",
+      "src/types.ts"
+    ],
+    "format": ["esm"],
+    "target": "es2022",
+    "platform": "node",
+    "dts": true,
+    "sourcemap": true,
+    "clean": true,
+    "splitting": false,
+    "shims": false,
+    "banner": {
+      "js": ""
+    }
+  }
+}
